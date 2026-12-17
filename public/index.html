@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CaLLibry</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="messenger">
+
+        <!-- Левая панель -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h1>CaLLibry</h1>
+            </div>
+
+              <div class="search">
+    <input type="text" placeholder="Поиск">
+</div>
+
+<button class="new-chat-button" id="newChatButton">
+    + Новый чат
+</button>
+
+<div class="chat-list">
+
+                <div class="chat active">
+                    <div class="avatar">🌸</div>
+                    <div class="chat-info">
+                        <h3>Избранное</h3>
+                        <p>Сохранённые сообщения</p>
+                    </div>
+                    <span class="time">12:30</span>
+                </div>
+
+                <div class="chat">
+                    <div class="avatar">🐰</div>
+                    <div class="chat-info">
+                        <h3>Алиса</h3>
+                        <p>Привет! Как дела?</p>
+                    </div>
+                    <span class="time">12:15</span>
+                </div>
+
+                <div class="chat">
+                    <div class="avatar">🐱</div>
+                    <div class="chat-info">
+                        <h3>Маша</h3>
+                        <p>Отправила фотографию</p>
+                    </div>
+                    <span class="time">11:48</span>
+                </div>
+
+                <div class="chat">
+                    <div class="avatar">🦋</div>
+                    <div class="chat-info">
+                        <h3>Наш чат</h3>
+                        <p>До встречи!</p>
+                    </div>
+                    <span class="time">Вчера</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- Окно переписки -->
+        <main class="conversation">
+
+            <header class="chat-header">
+                <div class="avatar">🌸</div>
+
+                <div>
+                    <h2>Избранное</h2>
+                    <p>Личные заметки</p>
+                </div>
+            </header>
+
+            <section class="messages">
+
+                <div class="welcome">
+                    <h2>Добро пожаловать в CaLLibry! 💗</h2>
+                    <p>Твой уютный мир общения начинается здесь.</p>
+                </div>
+
+                <div class="message outgoing">
+                    Привет! Это мой первый мессенджер 💕
+                </div>
+
+                <div class="message incoming">
+                    Добро пожаловать!
+                </div>
+
+            </section>
+
+            <footer class="message-input">
+                <button title="Прикрепить файл">📎</button>
+
+                <input
+                    type="text"
+                    placeholder="Написать сообщение..."
+                >
+
+                <button title="Отправить">➤</button>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

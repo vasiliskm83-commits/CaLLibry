@@ -1,0 +1,24 @@
+
+# Dependencies
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# SQLite databases
+database/*.sqlite
+database/*.sqlite3
+database/*.db
+
+# Uploaded user files
+public/uploads/*
+
+# Logs
+npm-debug.log*
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db

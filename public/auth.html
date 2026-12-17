@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaLLibry — Вход и регистрация</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <main class="auth-page">
+        <section class="auth-card">
+
+            <div class="logo">CaLLibry 💗</div>
+
+            <div class="welcome">
+                <h1 id="formTitle">Создать аккаунт</h1>
+                <p id="formDescription">
+                    Присоединяйся к CaLLibry!
+                </p>
+            </div>
+
+            <!-- Registration -->
+            <form id="registerForm" class="auth-form">
+
+                <div>
+                    <label for="displayName">Твоё имя</label>
+                    <input
+                        type="text"
+                        id="displayName"
+                        placeholder="Например, Василиса"
+                        minlength="2"
+                        maxlength="30"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="registerUsername">Уникальный логин</label>
+                    <input
+                        type="text"
+                        id="registerUsername"
+                        placeholder="Например, vasilisa"
+                        minlength="3"
+                        maxlength="20"
+                        pattern="[a-zA-Z0-9_]+"
+                        autocomplete="username"
+                        required
+                    >
+                    <p class="field-hint">
+                        Другие пользователи смогут найти тебя по @логину
+                    </p>
+                </div>
+
+                <div>
+                    <label for="registerPassword">Пароль</label>
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Минимум 8 символов"
+                        minlength="8"
+                        maxlength="72"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Зарегистрироваться
+                </button>
+
+                <div class="switch-text">
+                    Уже есть аккаунт?
+                    <button type="button" id="showLogin">
+                        Войти
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Login -->
+            <form id="loginForm" class="auth-form hidden">
+
+                <div>
+                    <label for="loginUsername">Логин</label>
+                    <input
+                        type="text"
+                        id="loginUsername"
+                        placeholder="@vasilisa"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="loginPassword">Пароль</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Введи свой пароль"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Войти
+                </button>
+
+                <div class="switch-text">
+                    Нет аккаунта?
+                    <button type="button" id="showRegister">
+                        Зарегистрироваться
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="authMessage" class="auth-message"></div>
+
+            <div class="footer-text">
+                CaLLibry — общайся без границ
+            </div>
+            </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

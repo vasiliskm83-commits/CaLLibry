@@ -1,0 +1,319 @@
+/* Основные настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff0f6;
+    color: #493342;
+}
+
+/* Главное окно */
+.messenger {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* Левая панель */
+.sidebar {
+    width: 350px;
+    min-width: 280px;
+    background: #fff8fb;
+    border-right: 1px solid #f1dce7;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Логотип */
+.logo {
+    padding: 22px 20px;
+    border-bottom: 1px solid #f4e3eb;
+}
+
+.logo h1 {
+    color: #d94f91;
+    font-size: 27px;
+    letter-spacing: 0.5px;
+}
+
+/* Поиск */
+.search {
+    padding: 15px;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #efd6e2;
+    border-radius: 12px;
+    background: #ffffff;
+    outline: none;
+    font-size: 14px;
+}
+
+.search input:focus {
+    border-color: #df82ad;
+}
+
+/* Список чатов */
+.chat-list {
+    overflow-y: auto;
+}
+
+.chat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chat:hover {
+    background: #fceaf2;
+}
+
+.chat.active {
+    background: #f8dce9;
+}
+
+/* Аватарки */
+.avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    background: #f7d8e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+/* Информация о чате */
+.chat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-info h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.chat-info p {
+    color: #987f8d;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.time {
+    color: #aa91a0;
+    font-size: 11px;
+    align-self: flex-start;
+    padding-top: 3px;
+}
+
+/* Область переписки */
+.conversation {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fffafd;
+}
+
+/* Верхняя панель */
+.chat-header {
+    height: 76px;
+    min-height: 76px;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #ffffff;
+    border-bottom: 1px solid #f1dce7;
+}
+
+.chat-header h2 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.chat-header p {
+    font-size: 13px;
+    color: #a18b98;
+}
+
+/* Сообщения */
+.messages {
+    flex: 1;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+    background: #fffafd;
+}
+
+/* Приветствие */
+.welcome {
+    text-align: center;
+    margin: auto 0;
+    padding: 20px;
+}
+
+.welcome h2 {
+    color: #d45d96;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #a18b98;
+    font-size: 14px;
+}
+
+/* Пузырьки сообщений */
+.message {
+    max-width: 65%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.outgoing {
+    align-self: flex-end;
+    background: #f6cfe0;
+    border-bottom-right-radius: 5px;
+}
+
+.incoming {
+    align-self: flex-start;
+    background: #ffffff;
+    border: 1px solid #f1e2e9;
+    border-bottom-left-radius: 5px;
+}
+
+/* Поле ввода */
+.message-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    background: #ffffff;
+    border-top: 1px solid #f1dce7;
+}
+
+.message-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid #efd6e2;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+}
+
+.message-input input:focus {
+    border-color: #df82ad;
+}
+
+.message-input button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #e879aa;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.message-input button:hover {
+    background: #d94f91;
+}
+
+/* Отображение на небольшом экране */
+@media (max-width: 700px) {
+    .sidebar {
+        width: 115px;
+        min-width: 115px;
+    }
+
+    .logo {
+        padding: 18px 8px;
+    }
+
+    .logo h1 {
+        font-size: 17px;
+    }
+
+    .search {
+        padding: 8px;
+    }
+
+    .search input {
+        padding: 9px 5px;
+        font-size: 12px;
+    }
+
+    .chat {
+        flex-direction: column;
+        gap: 5px;
+        padding: 12px 5px;
+        text-align: center;
+    }
+
+    .chat-info h3 {
+        font-size: 12px;
+    }
+
+    .chat-info p,
+    .time {
+        display: none;
+    }
+
+    .chat-header {
+        padding: 10px;
+    }
+
+    .messages {
+        padding: 12px;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+
+    .message-input {
+        padding: 10px;
+        gap: 7px;
+    }
+}
+/* Кнопка создания нового чата */
+.new-chat-button {
+    margin: 0 15px 12px;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #f6d5e4;
+    color: #b83e79;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.new-chat-button:hover {
+    background: #edbdd3;
+}

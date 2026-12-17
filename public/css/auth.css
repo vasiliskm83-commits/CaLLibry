@@ -1,0 +1,162 @@
+/* CaLLibry - Pink Authentication Design */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #39313a;
+    background: linear-gradient(135deg, #fff0f6, #ffdce9);
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 36px;
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(190, 90, 130, 0.13);
+}
+
+.logo {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: #e85d91;
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.welcome h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #91838b;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #eedce4;
+    border-radius: 11px;
+    background: #fffafd;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.auth-form input:focus {
+    border-color: #e85d91;
+    box-shadow: 0 0 0 3px rgba(232, 93, 145, 0.12);
+}
+
+.primary-button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 12px;
+    background: #e85d91;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background: #d94b80;
+    transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 22px;
+    color: #897b83;
+    font-size: 14px;
+}
+
+.switch-text button {
+    border: none;
+    background: none;
+    color: #e85d91;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.switch-text button:hover {
+    text-decoration: underline;
+}
+
+.auth-message {
+    min-height: 20px;
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.footer-text {
+    margin-top: 25px;
+    text-align: center;
+    color: #b3a5ad;
+    font-size: 12px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 16px;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+}
