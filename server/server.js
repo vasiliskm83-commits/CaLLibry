@@ -61,6 +61,10 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json({ limit: "10kb" }));
 
+
+// Настройки сессий CaLLibry
+app.set("trust proxy", 1);
+
 app.use(session({
     secret: process.env.SESSION_SECRET || "callibry-development-secret",
     resave: false,
@@ -68,10 +72,11 @@ app.use(session({
     cookie: {
         httpOnly: true,
         sameSite: "lax",
-        secure: false,
-        maxAge: 24 * 60 * 60 * 1000
+        secure: process.env.NODE_ENV === "production",
+        maxAge: 7 * 24 * 60 * 60 * 1000
     }
 }));
+
 
 app.use(express.static(path.join(__dirname, "..", "public")));
 
