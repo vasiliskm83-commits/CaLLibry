@@ -566,6 +566,11 @@ app.get("/api/messages/:userId", (req, res) => {
 // LOAD CHAT LIST
 // ==========================================
 
+
+// ==========================================
+// CaLLibry — Загрузка списка чатов
+// ==========================================
+
 app.get("/api/chats", (req, res) => {
     if (!req.session.user) {
         return res.status(401).json({
@@ -577,6 +582,9 @@ app.get("/api/chats", (req, res) => {
         const db = getDatabase();
         const currentUserId = req.session.user.id;
 
+        // Если запрошен архив, загружаем архивированные чаты
+        const showArchived = req.query.archived === "true" ? 1 : 0;
+
         const statement = db.prepare(`
             SELECT
                 u.id AS user_id,
@@ -585,7 +593,16 @@ app.get("/api/chats", (req, res) => {
                 u.avatar,
                 latest.message AS last_message,
                 latest.created_at,
-                latest.sender_id
+                latest.sender_id,
+
+                COALESCE(cs.is_pinned, 0) AS is_pinned,
+                COALESCE(cs.is_archived, 0) AS is_archived,
+
+                CASE
+                    WHEN c.contact_id IS NOT NULL THEN 1
+                    ELSE 0
+                END AS is_contact
+
             FROM (
                 SELECT
                     CASE
@@ -598,17 +615,35 @@ app.get("/api/chats", (req, res) => {
                 WHERE sender_id = ? OR receiver_id = ?
                 GROUP BY other_user_id
             ) AS conversations
+
             JOIN users u
                 ON u.id = conversations.other_user_id
+
             JOIN messages latest
                 ON latest.id = conversations.last_message_id
-            ORDER BY latest.id DESC
+
+            LEFT JOIN chat_settings cs
+                ON cs.owner_id = ?
+                AND cs.other_user_id = u.id
+
+            LEFT JOIN contacts c
+                ON c.owner_id = ?
+                AND c.contact_id = u.id
+
+            WHERE COALESCE(cs.is_archived, 0) = ?
+
+            ORDER BY
+                COALESCE(cs.is_pinned, 0) DESC,
+                latest.id DESC
         `);
 
         statement.bind([
             currentUserId,
             currentUserId,
-            currentUserId
+            currentUserId,
+            currentUserId,
+            currentUserId,
+            showArchived
         ]);
 
         const chats = [];
@@ -623,7 +658,11 @@ app.get("/api/chats", (req, res) => {
                 avatar: row.avatar,
                 lastMessage: row.last_message,
                 createdAt: row.created_at,
-                senderId: row.sender_id
+                senderId: row.sender_id,
+
+                isPinned: Boolean(row.is_pinned),
+                isArchived: Boolean(row.is_archived),
+                isContact: Boolean(row.is_contact)
             });
         }
 
@@ -638,6 +677,214 @@ app.get("/api/chats", (req, res) => {
             message: "Не удалось загрузить список чатов."
         });
     }
+});
+
+
+// ==========================================
+// CaLLibry — Настройки переписок
+// ==========================================
+
+// Закрепление и архивирование чатов
+app.put("/api/chats/:userId/settings", (req, res) => {
+    if (!req.session.user) {
+        return res.status(401).json({
+            message: "Сначала войди в аккаунт."
+        });
+    }
+
+    const ownerId = req.session.user.id;
+    const otherUserId = Number(req.params.userId);
+
+    if (!Number.isInteger(otherUserId) || otherUserId <= 0 || otherUserId === ownerId) {
+        return res.status(400).json({
+            message: "Некорректный пользователь."
+        });
+    }
+
+    const { isPinned, isArchived } = req.body;
+
+    if (
+        (isPinned !== undefined && typeof isPinned !== "boolean") ||
+        (isArchived !== undefined && typeof isArchived !== "boolean") ||
+        (isPinned === undefined && isArchived === undefined)
+    ) {
+        return res.status(400).json({
+            message: "Некорректные настройки чата."
+        });
+    }
+
+    const db = getDatabase();
+
+    const userExists = db.exec(
+        "SELECT id FROM users WHERE id = ?",
+        [otherUserId]
+    );
+
+    if (userExists.length === 0 || userExists[0].values.length === 0) {
+        return res.status(404).json({
+            message: "Пользователь не найден."
+        });
+    }
+
+    const currentSettings = db.exec(
+        `SELECT is_pinned, is_archived
+         FROM chat_settings
+         WHERE owner_id = ? AND other_user_id = ?`,
+        [ownerId, otherUserId]
+    );
+
+    let pinned = 0;
+    let archived = 0;
+
+    if (currentSettings.length > 0 && currentSettings[0].values.length > 0) {
+        pinned = currentSettings[0].values[0][0];
+        archived = currentSettings[0].values[0][1];
+    }
+
+    if (isPinned !== undefined) {
+        pinned = isPinned ? 1 : 0;
+    }
+
+    if (isArchived !== undefined) {
+        archived = isArchived ? 1 : 0;
+    }
+
+    db.run(
+        `INSERT OR REPLACE INTO chat_settings
+         (owner_id, other_user_id, is_pinned, is_archived)
+         VALUES (?, ?, ?, ?)`,
+        [ownerId, otherUserId, pinned, archived]
+    );
+
+    saveDatabase();
+
+    res.json({
+        success: true,
+        isPinned: Boolean(pinned),
+        isArchived: Boolean(archived)
+    });
+});
+
+
+// ==========================================
+// CaLLibry — Контакты
+// ==========================================
+
+// Получение списка контактов
+app.get("/api/contacts", (req, res) => {
+    if (!req.session.user) {
+        return res.status(401).json({
+            message: "Сначала войди в аккаунт."
+        });
+    }
+
+    const db = getDatabase();
+
+    const result = db.exec(
+        `SELECT
+            u.id AS userId,
+            u.display_name AS displayName,
+            u.username,
+            u.avatar
+         FROM contacts c
+         JOIN users u ON u.id = c.contact_id
+         WHERE c.owner_id = ?
+         ORDER BY u.display_name COLLATE NOCASE`,
+        [req.session.user.id]
+    );
+
+    const contacts = [];
+
+    if (result.length > 0) {
+        result[0].values.forEach(row => {
+            contacts.push({
+                userId: row[0],
+                displayName: row[1],
+                username: row[2],
+                avatar: row[3]
+            });
+        });
+    }
+
+    res.json({ contacts });
+});
+
+
+// Добавление человека в контакты
+app.post("/api/contacts/:userId", (req, res) => {
+    if (!req.session.user) {
+        return res.status(401).json({
+            message: "Сначала войди в аккаунт."
+        });
+    }
+
+    const ownerId = req.session.user.id;
+    const contactId = Number(req.params.userId);
+
+    if (!Number.isInteger(contactId) || contactId <= 0 || contactId === ownerId) {
+        return res.status(400).json({
+            message: "Некорректный пользователь."
+        });
+    }
+
+    const db = getDatabase();
+
+    const userExists = db.exec(
+        "SELECT id FROM users WHERE id = ?",
+        [contactId]
+    );
+
+    if (userExists.length === 0 || userExists[0].values.length === 0) {
+        return res.status(404).json({
+            message: "Пользователь не найден."
+        });
+    }
+
+    db.run(
+        `INSERT OR IGNORE INTO contacts (owner_id, contact_id)
+         VALUES (?, ?)`,
+        [ownerId, contactId]
+    );
+
+    saveDatabase();
+
+    res.json({
+        success: true,
+        message: "Пользователь добавлен в контакты."
+    });
+});
+
+
+// Удаление человека из контактов
+app.delete("/api/contacts/:userId", (req, res) => {
+    if (!req.session.user) {
+        return res.status(401).json({
+            message: "Сначала войди в аккаунт."
+        });
+    }
+
+    const contactId = Number(req.params.userId);
+
+    if (!Number.isInteger(contactId) || contactId <= 0) {
+        return res.status(400).json({
+            message: "Некорректный пользователь."
+        });
+    }
+
+    const db = getDatabase();
+
+    db.run(
+        `DELETE FROM contacts
+         WHERE owner_id = ? AND contact_id = ?`,
+        [req.session.user.id, contactId]
+    );
+
+    saveDatabase();
+
+    res.json({
+        success: true,
+        message: "Контакт удалён."
+    });
 });
 // Logout
 app.post("/api/logout", (req, res) => {

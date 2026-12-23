@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,114 +8,313 @@
     <title>CaLLibry</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/settings.css">
 </head>
 
 <body>
 
-    <div class="messenger">
+<div class="messenger">
 
-        <!-- Левая панель -->
-        <aside class="sidebar">
+    <!-- Левая панель навигации -->
+    <aside class="navigation-sidebar">
 
-            <div class="logo">
-                <h1>CaLLibry</h1>
-            </div>
+        <div class="logo">
+           
+<img
+    src="images/callibry-hummingbird.png"
+    alt="Колибри CaLLibry"
+    class="logo-bird"
+>
 
-              <div class="search">
-    <input type="text" placeholder="Поиск">
-</div>
+            <h1>CaLLibry</h1>
+            <p>твой уютный мир общения</p>
+        </div>
 
-<button class="new-chat-button" id="newChatButton">
-    + Новый чат
+        <nav class="main-navigation">
+            <button class="nav-button active" data-view="chats">
+                <span class="nav-icon">💬</span>
+                <span>Чаты</span>
+            </button>
+
+            <button class="nav-button" data-view="contacts">
+                <span class="nav-icon">👥</span>
+                <span>Контакты</span>
+            </button>
+
+            <button class="nav-button" data-view="settings">
+                <span class="nav-icon">⚙️</span>
+                <span>Настройки</span>
+            </button>
+        </nav>
+
+        <button class="navigation-profile" id="openMyProfile">
+            <img
+                src=""
+                alt="Мой профиль"
+                id="navigationAvatar"
+                class="navigation-profile-avatar"
+            >
+            <span id="navigationProfileName">Мой профиль</span>
+        </button>
+
+    </aside>
+
+
+    <!-- Центральная панель -->
+    <aside class="sidebar">
+
+     <div class="chat-sidebar-header">
+
+    <div class="search">
+        <span>⌕</span>
+        <input
+            type="text"
+            placeholder="Поиск пользователей..."
+        >
+    </div>
+
+    <!-- Архив -->
+  
+<button class="archive-button" id="archiveButton" type="button">
+    <span class="archive-icon"> </span>
+    <span class="archive-title">Архив</span>
+    <span class="archive-arrow">›</span>
 </button>
 
-<div class="chat-list">
 
-                <div class="chat active">
-                    <div class="avatar">🌸</div>
-                    <div class="chat-info">
-                        <h3>Избранное</h3>
-                        <p>Сохранённые сообщения</p>
-                    </div>
-                    <span class="time">12:30</span>
+    <!-- Временно скрытая кнопка для совместимости со старым JavaScript -->
+    <button id="newChatButton" hidden></button>
+
+</div>
+
+
+        <div class="chat-list">
+
+            <div class="chat active">
+                <div class="avatar">🌸</div>
+                <div class="chat-info">
+                    <h3>Избранное</h3>
+                    <p>Сохранённые сообщения</p>
                 </div>
-
-                <div class="chat">
-                    <div class="avatar">🐰</div>
-                    <div class="chat-info">
-                        <h3>Алиса</h3>
-                        <p>Привет! Как дела?</p>
-                    </div>
-                    <span class="time">12:15</span>
-                </div>
-
-                <div class="chat">
-                    <div class="avatar">🐱</div>
-                    <div class="chat-info">
-                        <h3>Маша</h3>
-                        <p>Отправила фотографию</p>
-                    </div>
-                    <span class="time">11:48</span>
-                </div>
-
-                <div class="chat">
-                    <div class="avatar">🦋</div>
-                    <div class="chat-info">
-                        <h3>Наш чат</h3>
-                        <p>До встречи!</p>
-                    </div>
-                    <span class="time">Вчера</span>
-                </div>
-
+                <span class="time">12:30</span>
             </div>
 
-        </aside>
-
-        <!-- Окно переписки -->
-        <main class="conversation">
-
-            <header class="chat-header">
-                <div class="avatar">🌸</div>
-
-                <div>
-                    <h2>Избранное</h2>
-                    <p>Личные заметки</p>
+            <div class="chat">
+                <div class="avatar">🐰</div>
+                <div class="chat-info">
+                    <h3>Алиса</h3>
+                    <p>Привет! Как дела?</p>
                 </div>
+                <span class="time">12:15</span>
+            </div>
+
+            <div class="chat">
+                <div class="avatar">🐱</div>
+                <div class="chat-info">
+                    <h3>Маша</h3>
+                    <p>Отправила фотографию</p>
+                </div>
+                <span class="time">11:48</span>
+            </div>
+
+            <div class="chat">
+                <div class="avatar">🦋</div>
+                <div class="chat-info">
+                    <h3>Наш чат</h3>
+                    <p>До встречи!</p>
+                </div>
+                <span class="time">Вчера</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Окно переписки -->
+    <main class="conversation">
+
+        <header class="chat-header">
+            <div class="avatar">🌸</div>
+
+            <div>
+                <h2>Избранное</h2>
+                <p>Личные заметки</p>
+            </div>
+        </header>
+
+        <section class="messages">
+
+            <div class="welcome">
+                <h2>Добро пожаловать в CaLLibry! 💗</h2>
+                <p>Твой уютный мир общения начинается здесь.</p>
+            </div>
+
+            <div class="message outgoing">
+                Привет! Это мой первый мессенджер 💕
+            </div>
+
+            <div class="message incoming">
+                Добро пожаловать!
+            </div>
+
+        </section>
+
+        <footer class="message-input">
+            <button title="Прикрепить файл">📎</button>
+            <input type="text" placeholder="Написать сообщение...">
+            <button title="Отправить">➤</button>
+        </footer>
+
+    </main>
+
+
+    <!-- Настройки -->
+    <main class="settings-view" id="settingsView" hidden>
+
+        <div class="settings-page">
+
+            <header class="settings-header">
+                <h1>Настройки CaLLibry</h1>
+                <p>Управляй своим аккаунтом 💗</p>
             </header>
 
-            <section class="messages">
+            <section class="profile-card">
 
-                <div class="welcome">
-                    <h2>Добро пожаловать в CaLLibry! 💗</h2>
-                    <p>Твой уютный мир общения начинается здесь.</p>
+                <div class="avatar-container">
+                    <img
+                        id="profileAvatar"
+                        class="avatar"
+                        src=""
+                        alt="Фото профиля"
+                    >
+
+                    <label for="avatarInput" class="avatar-upload">
+                        Изменить фото
+                    </label>
+
+                    <input
+                        type="file"
+                        id="avatarInput"
+                        accept="image/png,image/jpeg,image/webp"
+                        hidden
+                    >
                 </div>
 
-                <div class="message outgoing">
-                    Привет! Это мой первый мессенджер 💕
-                </div>
-
-                <div class="message incoming">
-                    Добро пожаловать!
+                <div class="profile-info">
+                    <h2 id="profileName">Загрузка...</h2>
+                    <p id="profileUsername">@username</p>
                 </div>
 
             </section>
 
-            <footer class="message-input">
-                <button title="Прикрепить файл">📎</button>
+            <section class="settings-section">
+                <h2>Мой аккаунт</h2>
 
-                <input
-                    type="text"
-                    placeholder="Написать сообщение..."
-                >
+                <div class="setting-item">
+                    <span>👤 Имя пользователя</span>
+                    <input
+                        type="text"
+                        id="displayName"
+                        placeholder="Твоё имя"
+                    >
+                </div>
 
-                <button title="Отправить">➤</button>
-            </footer>
+                <div class="setting-item">
+                    <span>💗 Уникальный логин</span>
+                    <input type="text" id="username" disabled>
+                </div>
 
-        </main>
+                <button id="saveProfile" class="save-button">
+                    Сохранить изменения
+                </button>
+            </section>
 
-    </div>
+            <section class="settings-section">
+                <h2>Безопасность</h2>
 
-    <script src="js/app.js"></script>
+                <div class="setting-item">
+                    <span>📧 Электронная почта</span>
+                    <p>Пока не добавлена</p>
+                </div>
+
+                <div class="setting-item">
+                    <span>🔐 Облачный пароль</span>
+                    <p>Настроим на следующем этапе</p>
+                </div>
+            </section>
+
+            <button id="logoutButton" class="logout-button">
+                Выйти из аккаунта
+            </button>
+
+            <p id="settingsMessage"></p>
+
+        </div>
+
+    </main>
+
+    <!-- =====================================
+         CaLLibry — Архив переписок
+    ====================================== -->
+    <main class="archive-view" id="archiveView" hidden>
+
+        <div class="archive-header">
+            <div>
+                <span class="archive-subtitle">ТВОИ СОХРАНЁННЫЕ ПЕРЕПИСКИ</span>
+                <h1>Мой архив 📁</h1>
+                <p>Здесь хранятся архивированные чаты.</p>
+            </div>
+
+            <button class="archive-back-button" id="archiveBackButton">
+                ← Назад к чатам
+            </button>
+        </div>
+
+        <div class="archive-search">
+            <span>⌕</span>
+            <input
+                type="text"
+                id="archiveSearch"
+                placeholder="Поиск в архиве..."
+            >
+        </div>
+
+        <div class="archive-toolbar">
+            <label class="archive-select-all">
+                <input type="checkbox" id="archiveSelectAll">
+                Выбрать все
+            </label>
+
+            <span id="archiveSelectedCount">Выбрано: 0</span>
+
+            <div class="archive-actions">
+                <button id="restoreSelectedButton" disabled>
+                    Вернуть выбранные
+                </button>
+
+                <button id="deleteSelectedButton" disabled>
+                    Удалить выбранные
+                </button>
+            </div>
+        </div>
+
+        <div class="archive-list" id="archiveList"></div>
+
+        <div class="archive-empty" id="archiveEmpty">
+            <div class="archive-empty-icon">🐦</div>
+            <h2>Пока здесь пусто 💗</h2>
+            <p>Архивированные переписки появятся здесь.</p>
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="js/app.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/navigation.js"></script>
 
 </body>
 </html>

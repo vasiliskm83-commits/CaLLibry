@@ -87,7 +87,30 @@ function migrateUsersTable() {
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         )
     `);
+    // Настройки переписок CaLLibry
+    db.run(`
+        CREATE TABLE IF NOT EXISTS chat_settings (
+            owner_id INTEGER NOT NULL,
+            other_user_id INTEGER NOT NULL,
+            is_pinned INTEGER DEFAULT 0,
+            is_archived INTEGER DEFAULT 0,
+            PRIMARY KEY (owner_id, other_user_id),
+            FOREIGN KEY (owner_id) REFERENCES users(id),
+            FOREIGN KEY (other_user_id) REFERENCES users(id)
+        )
+    `);
 
+    // Контакты пользователей CaLLibry
+    db.run(`
+        CREATE TABLE IF NOT EXISTS contacts (
+            owner_id INTEGER NOT NULL,
+            contact_id INTEGER NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (owner_id, contact_id),
+            FOREIGN KEY (owner_id) REFERENCES users(id),
+            FOREIGN KEY (contact_id) REFERENCES users(id)
+        )
+    `);
     if (oldUsers.length > 0) {
         const columns = oldUsers[0].columns;
 

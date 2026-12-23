@@ -1,3 +1,4 @@
+
 const profileName = document.getElementById("profileName");
 const profileUsername = document.getElementById("profileUsername");
 
@@ -6,6 +7,10 @@ const usernameInput = document.getElementById("username");
 
 const profileAvatar = document.getElementById("profileAvatar");
 const avatarInput = document.getElementById("avatarInput");
+
+const navigationAvatar = document.getElementById("navigationAvatar");
+const navigationProfileName = document.getElementById("navigationProfileName");
+const openMyProfile = document.getElementById("openMyProfile");
 
 const saveProfileButton = document.getElementById("saveProfile");
 const logoutButton = document.getElementById("logoutButton");
@@ -32,12 +37,14 @@ async function loadProfile() {
 
         profileName.textContent = user.displayName;
         profileUsername.textContent = "@" + user.username;
+        navigationProfileName.textContent = user.displayName;
 
-        profileAvatar.src = user.avatar || 
-    "data:image/svg+xml," + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" rx="50" fill="#ffe2ed"/><text x="50%" y="58%" text-anchor="middle" font-size="42">💗</text></svg>'
-    );
+        profileAvatar.src = user.avatar ||
+            "data:image/svg+xml," + encodeURIComponent(
+                '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" rx="50" fill="#ffe2ed"/><text x="50%" y="58%" text-anchor="middle" font-size="42">💗</text></svg>'
+            );
 
+        navigationAvatar.src = profileAvatar.src;
         displayNameInput.value = user.displayName;
         usernameInput.value = "@" + user.username;
 
@@ -72,9 +79,10 @@ saveProfileButton.addEventListener("click", async () => {
         }
 
         profileName.textContent = data.user.displayName;
+        navigationProfileName.textContent = data.user.displayName;
         displayNameInput.value = data.user.displayName;
 
-        showMessage("профиль успешно обновлен! 💗");
+        showMessage("Профиль успешно обновлен! 💗");
 
     } catch (error) {
         showMessage("Ошибка соединения с сервером.", true);
@@ -102,6 +110,8 @@ logoutButton.addEventListener("click", async () => {
         showMessage("Ошибка соединения с сервером.", true);
     }
 });
+
+// Загрузка фотографии профиля
 avatarInput.addEventListener("change", async () => {
     const file = avatarInput.files[0];
 
@@ -125,17 +135,23 @@ avatarInput.addEventListener("change", async () => {
             return;
         }
 
-       profileAvatar.src = data.avatar + "?t=" + Date.now();
+        profileAvatar.src = data.avatar + "?t=" + Date.now();
+        navigationAvatar.src = profileAvatar.src;
 
-settingsMessage.textContent = "Профиль успешно обновлен! 💗";
-settingsMessage.style.color = "#32966a";
-settingsMessage.style.display = "block";
+        settingsMessage.textContent = "Профиль успешно обновлен! 💗";
+        settingsMessage.style.color = "#32966a";
+        settingsMessage.style.display = "block";
 
     } catch (error) {
         showMessage("Не удалось загрузить фотографию.", true);
     }
 
     avatarInput.value = "";
+});
+
+// Открываем настройки при нажатии на профиль
+openMyProfile.addEventListener("click", () => {
+    document.querySelector('.nav-button[data-view="settings"]').click();
 });
 
 // Запускаем загрузку профиля

@@ -1,163 +1,42 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
 
-body {
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    color: #39313a;
-    background: linear-gradient(135deg, #fff0f6, #ffdce9);
-}
+/* ==========================================
+   CaLLibry — оформление настроек
+========================================== */
 
 .settings-page {
     width: 100%;
     max-width: 760px;
     margin: 0 auto;
-    padding: 35px 20px;
+    padding: 35px 25px;
 }
 
 .settings-header {
     margin-bottom: 28px;
 }
 
-.back-button {
-    display: inline-block;
-    margin-bottom: 24px;
-    color: #d94b80;
-    text-decoration: none;
-    font-weight: bold;
-}
-
 .settings-header h1 {
-    font-size: 30px;
     margin-bottom: 8px;
+    color: #d96f98;
+    font-family: Georgia, serif;
+    font-size: 28px;
 }
 
 .settings-header p {
-    color: #91838b;
+    color: #a7959e;
+    font-size: 14px;
 }
 
 .profile-card {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 20px;
     padding: 24px;
     margin-bottom: 22px;
-    background: white;
+    border: 1px solid #f5e1e9;
     border-radius: 20px;
-    box-shadow: 0 8px 30px rgba(190, 90, 130, 0.08);
+    background: #fffdfd;
+    box-shadow: 0 8px 28px rgba(190, 113, 145, 0.08);
 }
-
-.avatar {
-    width: 65px;
-    height: 65px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #ffe2ed;
-    font-size: 30px;
-}
-
-.profile-card h2 {
-    font-size: 21px;
-    margin-bottom: 6px;
-}
-
-.profile-card p {
-    color: #91838b;
-}
-
-.settings-section {
-    padding: 24px;
-    margin-bottom: 20px;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 8px 30px rgba(190, 90, 130, 0.08);
-}
-
-.settings-section h2 {
-    font-size: 19px;
-    margin-bottom: 20px;
-}
-
-.setting-item {
-    margin-bottom: 20px;
-}
-
-.setting-item span {
-    display: block;
-    margin-bottom: 9px;
-    font-weight: bold;
-}
-
-.setting-item input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #eedce4;
-    border-radius: 10px;
-    background: #fffafd;
-    font-size: 15px;
-}
-
-.setting-item input:disabled {
-    background: #f5f0f2;
-    color: #91838b;
-}
-
-.setting-item p {
-    color: #91838b;
-    font-size: 14px;
-}
-
-.save-button,
-.logout-button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 11px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.save-button {
-    color: white;
-    background: #e85d91;
-}
-
-.save-button:hover {
-    background: #d94b80;
-}
-
-.logout-button {
-    color: #d94b80;
-    background: white;
-    border: 1px solid #f0c4d5;
-}
-
-#settingsMessage {
-    margin-top: 16px;
-    text-align: center;
-    font-size: 14px;
-}
-
-@media (max-width: 480px) {
-    .settings-page {
-        padding: 24px 15px;
-    }
-
-    .settings-header h1 {
-        font-size: 25px;
-    }
-
-    .settings-section {
-        padding: 19px;
-    }
-}
-/* Фото профиля CaLLibry */
 
 .avatar-container {
     display: flex;
@@ -166,17 +45,18 @@ body {
     gap: 9px;
 }
 
-.avatar {
+.profile-card .avatar {
     width: 90px;
     height: 90px;
-    border-radius: 50%;
+    display: block;
     object-fit: cover;
-    background: #ffe2ed;
     border: 3px solid #f5c2d5;
+    border-radius: 50%;
+    background: #ffe2ed;
 }
 
 .avatar-upload {
-    color: #d94b80;
+    color: #d96f98;
     font-size: 13px;
     font-weight: bold;
     cursor: pointer;
@@ -191,13 +71,127 @@ body {
     min-width: 0;
 }
 
+.profile-info h2 {
+    margin-bottom: 6px;
+    color: #51434b;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.profile-info p {
+    color: #a7959e;
+    font-size: 14px;
+}
+
+.settings-section {
+    padding: 24px;
+    margin-bottom: 20px;
+    border: 1px solid #f5e1e9;
+    border-radius: 20px;
+    background: #fffdfd;
+    box-shadow: 0 8px 28px rgba(190, 113, 145, 0.08);
+}
+
+.settings-section h2 {
+    margin-bottom: 20px;
+    color: #725564;
+    font-size: 19px;
+}
+
+.setting-item {
+    margin-bottom: 20px;
+}
+
+.setting-item span {
+    display: block;
+    margin-bottom: 9px;
+    color: #51434b;
+    font-weight: bold;
+}
+
+.setting-item input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #eedce4;
+    border-radius: 11px;
+    outline: none;
+    background: #fff8fb;
+    color: #51434b;
+    font-size: 15px;
+}
+
+.setting-item input:focus {
+    border-color: #e98bad;
+}
+
+.setting-item input:disabled {
+    background: #f7f0f3;
+    color: #a7959e;
+}
+
+.setting-item p {
+    color: #a7959e;
+    font-size: 14px;
+}
+
+.save-button,
+.logout-button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.save-button {
+    border: none;
+    color: white;
+    background: #e98bad;
+}
+
+.save-button:hover {
+    background: #d96f98;
+}
+
+.logout-button {
+    border: 1px solid #f0c4d5;
+    color: #d96f98;
+    background: white;
+}
+
+.logout-button:hover {
+    background: #fff0f6;
+}
+
+#settingsMessage {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+}
+
 @media (max-width: 480px) {
-    .profile-card {
-        align-items: center;
+    .settings-page {
+        padding: 24px 15px;
     }
 
-    .avatar {
+    .settings-header h1 {
+        font-size: 24px;
+    }
+
+    .profile-card {
+        gap: 14px;
+        padding: 17px;
+    }
+
+    .profile-card .avatar {
         width: 75px;
         height: 75px;
+    }
+
+    .settings-section {
+        padding: 19px;
     }
 }
